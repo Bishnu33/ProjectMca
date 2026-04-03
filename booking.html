@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment — MediCare General Hospital</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🏥</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-text">MediCare <div class="logo-sub">GENERAL HOSPITAL</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="booking.html" class="active">Book Appointment</a>
+    <a href="admin.html" class="btn-nav">Admin Portal</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>›</span>Book Appointment</div>
+  <div class="page-hero-inner">
+    <h1>Book Your Appointment</h1>
+    <p>Select your preferred specialist, choose a convenient time slot, and confirm your appointment in minutes. Secure, easy, and immediate confirmation.</p>
+  </div>
+</div>
+
+<section>
+  <div class="alert alert-info">
+    ℹ️ <strong>Note:</strong> Appointment confirmations are saved locally. Bring your appointment ID to the hospital reception.
+  </div>
+
+  <div class="booking-container">
+    <!-- FORM -->
+    <div>
+      <div class="form-card">
+        <h2>📋 Patient & Appointment Details</h2>
+
+        <!-- Step 1: Patient Info -->
+        <div style="margin-bottom:0.5rem; color:var(--teal); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;">Step 1 — Patient Information</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="req">*</span></label>
+            <input class="form-control" id="firstName" type="text" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input class="form-control" id="lastName" type="text" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth <span class="req">*</span></label>
+            <input class="form-control" id="dob" type="date" required />
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <select class="form-control" id="gender">
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address <span class="req">*</span></label>
+            <input class="form-control" id="email" type="email" placeholder="john.doe@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="req">*</span></label>
+            <input class="form-control" id="phone" type="tel" placeholder="+1 (555) 000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <input class="form-control" id="address" type="text" placeholder="123 Main Street, City, State" />
+        </div>
+
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select class="form-control" id="bloodGroup">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <!-- Step 2: Select Doctor -->
+        <div style="margin:1.5rem 0 0.75rem; color:var(--teal); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; border-top:1px solid var(--border); padding-top:1.5rem;">Step 2 — Select Specialty &amp; Doctor</div>
+
+        <div class="form-group">
+          <label>Medical Specialty <span class="req">*</span></label>
+          <select class="form-control" id="specialtySelect" onchange="onSpecialtyChange()">
+            <option value="">Choose a specialty…</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="doctorGroup" style="display:none;">
+          <label>Select Doctor <span class="req">*</span></label>
+          <select class="form-control" id="doctorSelect" onchange="onDoctorChange()">
+            <option value="">Choose a doctor…</option>
+          </select>
+        </div>
+
+        <!-- Doctor Preview -->
+        <div id="doctorPreview" style="display:none; margin-bottom:1.25rem;">
+          <div class="form-card" style="border-color:rgba(0,180,216,0.3); background:rgba(0,180,216,0.05); padding:1.25rem;">
+            <div style="display:flex; gap:1rem; align-items:flex-start;">
+              <div id="prevAvatar" class="doc-avatar" style="width:52px;height:52px;font-size:1.2rem;"></div>
+              <div style="flex:1;">
+                <div id="prevName" style="font-family:var(--font-display); font-size:1rem; font-weight:700;"></div>
+                <div id="prevQual" style="font-size:0.75rem; color:var(--teal); margin:0.1rem 0;"></div>
+                <div id="prevSpec" style="font-size:0.75rem; color:var(--gray);"></div>
+                <div id="prevMeta" style="font-size:0.78rem; color:var(--gray); margin-top:0.5rem;"></div>
+                <div id="prevDays" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.3rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Date & Time -->
+        <div style="margin:1.5rem 0 0.75rem; color:var(--teal); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; border-top:1px solid var(--border); padding-top:1.5rem;">Step 3 — Date &amp; Time</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Appointment Date <span class="req">*</span></label>
+            <input class="form-control" id="aptDate" type="date" onchange="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label>Preferred Time Slot <span class="req">*</span></label>
+            <div class="slots-grid" id="slotsGrid">
+              <p style="color:var(--gray); font-size:0.82rem; grid-column:1/-1;">Select a doctor first to see available slots.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Reason -->
+        <div style="margin:1.5rem 0 0.75rem; color:var(--teal); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; border-top:1px solid var(--border); padding-top:1.5rem;">Step 4 — Reason for Visit</div>
+
+        <div class="form-group">
+          <label>Chief Complaint / Reason <span class="req">*</span></label>
+          <textarea class="form-control" id="reason" rows="3" placeholder="Briefly describe your symptoms or reason for the appointment…" style="resize:vertical;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea class="form-control" id="notes" rows="2" placeholder="Any allergies, current medications, or additional information…" style="resize:vertical;"></textarea>
+        </div>
+
+        <!-- Insurance -->
+        <div style="margin:1.5rem 0 0.75rem; color:var(--teal); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; border-top:1px solid var(--border); padding-top:1.5rem;">Step 5 — Insurance (Optional)</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Insurance Provider</label>
+            <input class="form-control" id="insurance" type="text" placeholder="e.g. Blue Cross Blue Shield" />
+          </div>
+          <div class="form-group">
+            <label>Policy Number</label>
+            <input class="form-control" id="policyNum" type="text" placeholder="e.g. BC123456789" />
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <label style="display:flex; gap:0.75rem; align-items:flex-start; cursor:pointer; font-size:0.88rem; color:var(--gray);">
+            <input type="checkbox" id="consent" style="margin-top:2px; accent-color:var(--teal);" />
+            I confirm that the information provided is accurate and I consent to the collection of my personal data for appointment purposes.
+          </label>
+        </div>
+
+        <div id="formError" style="color:var(--red); font-size:0.85rem; margin-top:1rem; display:none;"></div>
+
+        <div style="margin-top:1.75rem;">
+          <button class="btn btn-primary btn-block" onclick="submitBooking()" style="font-size:1rem; padding:0.9rem;">
+            ✅ Confirm Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div>
+      <div class="summary-card">
+        <h3>📝 Booking Summary</h3>
+        <div class="summary-row">
+          <span class="label">Patient Name</span>
+          <span class="value" id="s-name">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Doctor</span>
+          <span class="value" id="s-doctor">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Specialty</span>
+          <span class="value" id="s-specialty">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Date</span>
+          <span class="value" id="s-date">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Time</span>
+          <span class="value" id="s-time">—</span>
+        </div>
+        <hr class="summary-divider" />
+        <div class="summary-row">
+          <span class="label">Consultation Fee</span>
+          <span class="value" id="s-fee">—</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Insurance</span>
+          <span class="value" id="s-insurance">Not provided</span>
+        </div>
+        <hr class="summary-divider" />
+        <div class="summary-total">
+          <span class="label">Total Due</span>
+          <span class="value" id="s-total">$0.00</span>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border);">
+          <div style="font-size:0.78rem; color:var(--gray); line-height:1.7;">
+            <div>📞 Need help? Call us at<br /><strong style="color:var(--white);">+1 (800) 432-5678</strong></div>
+            <div style="margin-top:0.75rem;">🕐 Reception hours:<br /><strong style="color:var(--white);">Mon–Sat, 8:00 AM – 6:00 PM</strong></div>
+            <div style="margin-top:0.75rem;">🚑 Emergency: <strong style="color:var(--red);">24 / 7</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon success">✅</div>
+    <h2>Appointment Confirmed!</h2>
+    <p>Your appointment has been successfully booked. Please save your appointment ID and bring it to the hospital reception.</p>
+    <div class="modal-apt-id" id="modalAptId">APT-XXXXXX</div>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-primary" onclick="closeModal()">Done</button>
+      <a href="doctors.html" class="btn btn-outline">Book Another</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="display:inline-flex;">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">MediCare <div class="logo-sub">GENERAL HOSPITAL</div></div>
+      </a>
+      <p>World-class healthcare with compassion since 1985.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Specialties</h4>
+      <a href="doctors.html?specialty=cardiologist">Cardiology</a>
+      <a href="doctors.html?specialty=neurologist">Neurology</a>
+      <a href="doctors.html?specialty=oncologist">Oncology</a>
+      <a href="doctors.html?specialty=surgeon">Surgery</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">Our Doctors</a>
+      <a href="booking.html">Book Appointment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">📞 +1 (800) 432-5678</a>
+      <a href="#">✉️ info@medicare-hospital.com</a>
+      <a href="#">📍 1200 Health Ave, NY 10001</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 MediCare General Hospital. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+let selectedSlot = null;
+let selectedDoctor = null;
+
+function toggleNav() {
+  const nl = document.querySelector('.nav-links');
+  nl.style.display = nl.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('aptDate').setAttribute('min', today);
+
+// Populate specialties
+const specSel = document.getElementById('specialtySelect');
+SPECIALTIES.forEach(s => {
+  const opt = document.createElement('option');
+  opt.value = s.id;
+  opt.textContent = `${s.icon} ${s.label}`;
+  specSel.appendChild(opt);
+});
+
+// Pre-fill from URL params
+const params = new URLSearchParams(window.location.search);
+const preDoctor = params.get('doctor');
+if (preDoctor) {
+  const doc = getDoctorById(preDoctor);
+  if (doc) {
+    specSel.value = doc.specialty;
+    onSpecialtyChange();
+    setTimeout(() => {
+      document.getElementById('doctorSelect').value = doc.id;
+      onDoctorChange();
+    }, 50);
+  }
+}
+
+function onSpecialtyChange() {
+  const specId = document.getElementById('specialtySelect').value;
+  const docSel = document.getElementById('doctorSelect');
+  const docGroup = document.getElementById('doctorGroup');
+  
+  if (!specId) { docGroup.style.display = 'none'; return; }
+  
+  const docs = getDoctorsBySpecialty(specId);
+  docSel.innerHTML = '<option value="">Choose a doctor…</option>';
+  docs.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = `${d.name} — ${d.qualifications}`;
+    docSel.appendChild(opt);
+  });
+  docGroup.style.display = 'block';
+  selectedDoctor = null;
+  document.getElementById('doctorPreview').style.display = 'none';
+  document.getElementById('slotsGrid').innerHTML = '<p style="color:var(--gray);font-size:0.82rem;grid-column:1/-1;">Select a doctor to see available slots.</p>';
+  updateSummary();
+}
+
+function getSpecColor(id) { return SPECIALTIES.find(s => s.id === id)?.color || '#00b4d8'; }
+function getSpecIcon(id) { return SPECIALTIES.find(s => s.id === id)?.icon || '🩺'; }
+function getSpecLabel(id) { return SPECIALTIES.find(s => s.id === id)?.label || id; }
+
+function onDoctorChange() {
+  const id = document.getElementById('doctorSelect').value;
+  if (!id) {
+    selectedDoctor = null;
+    document.getElementById('doctorPreview').style.display = 'none';
+    return;
+  }
+  selectedDoctor = getDoctorById(id);
+  if (!selectedDoctor) return;
+
+  const color = getSpecColor(selectedDoctor.specialty);
+  const initials = selectedDoctor.name.split(' ').slice(1,3).map(w=>w[0]).join('');
+  
+  document.getElementById('prevAvatar').style.background = color + '22';
+  document.getElementById('prevAvatar').style.color = color;
+  document.getElementById('prevAvatar').textContent = initials;
+  document.getElementById('prevName').textContent = selectedDoctor.name;
+  document.getElementById('prevQual').textContent = selectedDoctor.qualifications;
+  document.getElementById('prevSpec').textContent = `${getSpecIcon(selectedDoctor.specialty)} ${getSpecLabel(selectedDoctor.specialty)}`;
+  document.getElementById('prevMeta').textContent = `★ ${selectedDoctor.rating}  ·  ${selectedDoctor.experience} years experience  ·  $${selectedDoctor.fee}/visit`;
+  document.getElementById('prevDays').innerHTML = selectedDoctor.available.map(d => `<span class="day-chip">${d}</span>`).join('');
+  document.getElementById('doctorPreview').style.display = 'block';
+
+  // Render slots
+  selectedSlot = null;
+  const grid = document.getElementById('slotsGrid');
+  grid.innerHTML = selectedDoctor.slots.map(slot => `
+    <button class="slot-btn" onclick="selectSlot('${slot}', this)">${slot}</button>
+  `).join('');
+
+  updateSummary();
+}
+
+function selectSlot(slot, btn) {
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSlot = slot;
+  updateSummary();
+}
+
+function updateSummary() {
+  const fn = document.getElementById('firstName').value;
+  const ln = document.getElementById('lastName').value;
+  const date = document.getElementById('aptDate').value;
+  const ins = document.getElementById('insurance').value;
+
+  document.getElementById('s-name').textContent = (fn || ln) ? `${fn} ${ln}`.trim() : '—';
+  document.getElementById('s-doctor').textContent = selectedDoctor ? selectedDoctor.name : '—';
+  document.getElementById('s-specialty').textContent = selectedDoctor ? getSpecLabel(selectedDoctor.specialty) : '—';
+  document.getElementById('s-date').textContent = date ? new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' }) : '—';
+  document.getElementById('s-time').textContent = selectedSlot || '—';
+  document.getElementById('s-fee').textContent = selectedDoctor ? `$${selectedDoctor.fee}.00` : '—';
+  document.getElementById('s-insurance').textContent = ins || 'Not provided';
+  document.getElementById('s-total').textContent = selectedDoctor ? `$${selectedDoctor.fee}.00` : '$0.00';
+}
+
+// Live summary updates
+['firstName','lastName','insurance'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateSummary);
+});
+
+function submitBooking() {
+  const required = {
+    firstName: 'First name',
+    lastName: 'Last name',
+    dob: 'Date of birth',
+    gender: 'Gender',
+    email: 'Email address',
+    phone: 'Phone number',
+    reason: 'Reason for visit',
+  };
+
+  const errEl = document.getElementById('formError');
+
+  for (const [id, label] of Object.entries(required)) {
+    if (!document.getElementById(id).value.trim()) {
+      errEl.textContent = `⚠️ Please fill in: ${label}`;
+      errEl.style.display = 'block';
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+  if (!document.getElementById('specialtySelect').value) {
+    errEl.textContent = '⚠️ Please select a specialty.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!selectedDoctor) {
+    errEl.textContent = '⚠️ Please select a doctor.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!document.getElementById('aptDate').value) {
+    errEl.textContent = '⚠️ Please select an appointment date.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!selectedSlot) {
+    errEl.textContent = '⚠️ Please select a time slot.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!document.getElementById('consent').checked) {
+    errEl.textContent = '⚠️ Please accept the consent agreement.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  errEl.style.display = 'none';
+
+  const aptId = generateAppointmentId();
+  const appointment = {
+    id: aptId,
+    bookedAt: new Date().toISOString(),
+    patient: {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName: document.getElementById('lastName').value.trim(),
+      dob: document.getElementById('dob').value,
+      gender: document.getElementById('gender').value,
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      bloodGroup: document.getElementById('bloodGroup').value,
+    },
+    doctorId: selectedDoctor.id,
+    doctorName: selectedDoctor.name,
+    specialty: selectedDoctor.specialty,
+    date: document.getElementById('aptDate').value,
+    slot: selectedSlot,
+    fee: selectedDoctor.fee,
+    reason: document.getElementById('reason').value.trim(),
+    notes: document.getElementById('notes').value.trim(),
+    insurance: document.getElementById('insurance').value.trim(),
+    policyNum: document.getElementById('policyNum').value.trim(),
+    status: 'Confirmed'
+  };
+
+  saveAppointment(appointment);
+  document.getElementById('modalAptId').textContent = aptId;
+  document.getElementById('successModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('show');
+  // Reset form
+  document.querySelectorAll('.form-control').forEach(el => el.value = '');
+  document.getElementById('consent').checked = false;
+  document.getElementById('doctorPreview').style.display = 'none';
+  document.getElementById('doctorGroup').style.display = 'none';
+  document.getElementById('slotsGrid').innerHTML = '<p style="color:var(--gray);font-size:0.82rem;grid-column:1/-1;">Select a doctor first to see available slots.</p>';
+  selectedDoctor = null;
+  selectedSlot = null;
+  updateSummary();
+}
+</script>
+</body>
+</html>

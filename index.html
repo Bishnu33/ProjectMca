@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare General Hospital — Book Appointments Online</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🏥</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-text">
+      MediCare
+      <div class="logo-sub">GENERAL HOSPITAL</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="booking.html">Book Appointment</a>
+    <a href="admin.html" class="btn-nav">Admin Portal</a>
+  </div>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Trusted by 50,000+ Patients</div>
+    <h1>
+      Advanced Care,<br />
+      <span class="accent">Expert Doctors</span>,<br />
+      <span class="accent-gold">At Your Fingertips</span>
+    </h1>
+    <p>MediCare General Hospital brings world-class medical expertise to your doorstep. Browse our 70+ specialist doctors, check availability, and book appointments instantly.</p>
+    <div class="hero-actions">
+      <a href="booking.html" class="btn btn-primary">📅 Book Appointment</a>
+      <a href="doctors.html" class="btn btn-outline">View All Doctors</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">70+</span>
+        <div class="stat-label">Specialist Doctors</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7</span>
+        <div class="stat-label">Specialties</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">38yr</span>
+        <div class="stat-label">Of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-float">
+      <h3>🩺 Featured Specialists Today</h3>
+      <div class="hcf-item">
+        <div class="hcf-icon" style="background:rgba(231,76,60,0.15);">❤️</div>
+        <div class="hcf-text">
+          <strong>Dr. Richard Hartwell</strong>
+          <span>Cardiology · 22 yrs exp.</span>
+        </div>
+        <div class="hcf-badge">Available</div>
+      </div>
+      <div class="hcf-item">
+        <div class="hcf-icon" style="background:rgba(155,89,182,0.15);">🧠</div>
+        <div class="hcf-text">
+          <strong>Dr. Sarah Blackwell</strong>
+          <span>Neurology · 18 yrs exp.</span>
+        </div>
+        <div class="hcf-badge">Available</div>
+      </div>
+      <div class="hcf-item">
+        <div class="hcf-icon" style="background:rgba(230,126,34,0.15);">🔬</div>
+        <div class="hcf-text">
+          <strong>Dr. Isabella Romano</strong>
+          <span>Oncology · 21 yrs exp.</span>
+        </div>
+        <div class="hcf-badge">Available</div>
+      </div>
+      <div class="hcf-item">
+        <div class="hcf-icon" style="background:rgba(39,174,96,0.15);">⚕️</div>
+        <div class="hcf-text">
+          <strong>Dr. Harold Fletcher</strong>
+          <span>Surgery · 30 yrs exp.</span>
+        </div>
+        <div class="hcf-badge">Available</div>
+      </div>
+      <div style="margin-top:1.25rem;">
+        <a href="doctors.html" class="btn btn-primary btn-block btn-sm">View All Specialists →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section>
+  <div class="section-header center">
+    <div class="section-tag">Medical Specialties</div>
+    <h2 class="section-title">Find the Right Specialist</h2>
+    <p class="section-sub">Our hospital houses expert physicians across 7 major medical disciplines, each staffed with 10 highly qualified specialists.</p>
+  </div>
+  <div class="specialty-grid" id="specialtyGrid"></div>
+</section>
+
+<!-- WHY US -->
+<section style="background: linear-gradient(160deg, var(--navy-mid) 0%, var(--navy) 100%); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="section-header">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Excellence in Every Care</h2>
+    <p class="section-sub">Since 1985, MediCare General Hospital has set the standard for patient-centered care, cutting-edge technology, and clinical outcomes.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h4>Board-Certified Experts</h4>
+      <p>Every doctor on our team is board-certified and fellowship-trained in their specialty, with years of hands-on clinical experience.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h4>Instant Online Booking</h4>
+      <p>Skip the phone queue. Browse doctor profiles, check real-time availability, and confirm your appointment in under 2 minutes.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h4>Level IV NICU & ICU</h4>
+      <p>Our NICU and ICU facilities are among the highest-rated in the region, equipped with the latest monitoring and life-support technology.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h4>Multidisciplinary Care</h4>
+      <p>Complex cases benefit from our integrated tumor boards, joint clinics, and collaborative care teams across specialties.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <h4>Research & Innovation</h4>
+      <p>MediCare participates in over 120 active clinical trials, giving patients access to the latest treatments and therapies.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <h4>Patient-First Approach</h4>
+      <p>Every decision we make prioritizes your comfort, dignity, and health outcomes — from booking to discharge and beyond.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="text-align:center; padding: 5rem clamp(1.5rem,6vw,5rem);">
+  <div class="section-tag">Get Started</div>
+  <h2 class="section-title">Ready to See a Specialist?</h2>
+  <p class="section-sub" style="margin: 0 auto 2.5rem;">Book your appointment today and take the first step toward better health. Our specialists are ready to help you.</p>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a href="booking.html" class="btn btn-primary">📅 Book Now</a>
+    <a href="doctors.html" class="btn btn-outline">🔍 Browse Doctors</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">MediCare <div class="logo-sub">GENERAL HOSPITAL</div></div>
+      </a>
+      <p>Providing compassionate, world-class healthcare to our community since 1985. Your health is our highest calling.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="doctors.html">Cardiology</a>
+      <a href="doctors.html">Neurology</a>
+      <a href="doctors.html">Oncology</a>
+      <a href="doctors.html">Surgery</a>
+      <a href="doctors.html">Pediatrics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="doctors.html">Our Doctors</a>
+      <a href="booking.html">Book Appointment</a>
+      <a href="admin.html">Admin Portal</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">📞 +1 (800) 432-5678</a>
+      <a href="#">✉️ info@medicare-hospital.com</a>
+      <a href="#">📍 1200 Health Ave, NY 10001</a>
+      <a href="#">🕐 Emergency: 24/7</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 MediCare General Hospital. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  // Render specialty cards
+  const grid = document.getElementById('specialtyGrid');
+  SPECIALTIES.forEach(spec => {
+    const count = getDoctorsBySpecialty(spec.id).length;
+    grid.innerHTML += `
+      <a href="doctors.html?specialty=${spec.id}" class="spec-card">
+        <div class="spec-icon" style="background:${spec.color}22;">${spec.icon}</div>
+        <h3>${spec.label}</h3>
+        <p>${spec.desc}</p>
+        <div class="spec-count">→ ${count} Specialists Available</div>
+      </a>`;
+  });
+</script>
+</body>
+</html>
